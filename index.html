@@ -116,60 +116,70 @@
           <p class="subtitle">Politique de confidentialité · Édité par LB EdTech</p>
         </div>
       </div>
-      <span class="badge">100 % local · Zéro serveur · Conforme RGPD</span>
+      <span class="badge">Traitement local · Zéro télémétrie · Conforme RGPD</span>
     </div>
   </header>
 
   <main>
     <article class="card">
       <p class="meta">
-        <strong>Dernière mise à jour :</strong> 13 décembre 2026 ·
+        <strong>Dernière mise à jour :</strong> 13 décembre 2026 (CourseVigil V1.10.1) ·
         <strong>Éditeur :</strong> Ludovic Belhomme — LB EdTech
       </p>
 
-      <h2>1. Principe fondamental : zéro collecte de données</h2>
+      <h2>1. Principe fondamental : zéro collecte par l’éditeur</h2>
       <p>
-        <strong>CourseVigil</strong> fonctionne intégralement en local dans votre navigateur web (Chrome, Microsoft Edge et Mozilla Firefox).
+        <strong>CourseVigil</strong> fonctionne localement dans votre navigateur web (Chrome, Microsoft Edge et Mozilla Firefox).
         L’extension ne dispose d’aucun serveur backend, n’utilise aucun outil de mesure d’audience (analytics ou télémétrie) et ne transmet,
-        ne vend ni ne partage aucune donnée personnelle ou pédagogique avec des tiers.
+        ne vend ni ne partage les contenus de vos cours ou résultats d’audit avec LB EdTech ou des tiers commerciaux.
       </p>
 
-      <h2>2. Données traitées localement dans le navigateur</h2>
+      <h2>2. Communications réseau et modes d’audit</h2>
       <p>Lors d’un audit déclenché volontairement par l’utilisateur :</p>
       <ul>
         <li>
-          L’extension lit en lecture seule les pages, activités et documents (SCORM, PDF, Office/LibreOffice, ZIP)
-          du site Moodle ouvert dans l’onglet actif, en utilisant la session existante du navigateur.
+          <strong>Plateforme Moodle auditée :</strong> l’extension inspecte les pages, activités et documents (SCORM, PDF, Office/LibreOffice, ZIP)
+          du site Moodle ouvert dans l’onglet actif avec la session existante du navigateur. En <em>mode passif sécurisé</em> (lecture statique du manifeste SCORM),
+          aucune interaction pédagogique active ni bascule de rôle automatique n’est lancée. En <em>mode interactif approfondi</em> (option « Parcourir les modules SCORM » activée),
+          Moodle peut enregistrer techniquement l’ouverture du lecteur ou une trace d’avancement dans la session du compte connecté.
         </li>
         <li>
-          Les liens externes publics détectés peuvent, sur autorisation explicite de l’utilisateur par origine, être vérifiés
-          directement depuis votre navigateur par des requêtes HTTP(S) sans cookies
-          (<code>credentials: 'omit'</code>, <code>referrerPolicy: 'no-referrer'</code>).
+          <strong>Sites web externes liés :</strong> les liens publics détectés peuvent, sur autorisation explicite de l’utilisateur par origine, être vérifiés
+          directement depuis votre navigateur par des requêtes HTTP(S) isolées sans cookies ni référent sensible
+          (<code>credentials: 'omit'</code>, <code>referrerPolicy: 'no-referrer'</code>). En cas de sondage optionnel de lecteur média dans un onglet temporaire muet,
+          le lecteur tiers reçoit les requêtes de lecture habituelles du navigateur.
         </li>
         <li>
-          Les paramètres par site, historiques de reprise et résultats validés sont conservés exclusivement dans le stockage local
-          du navigateur (<code>localStorage</code>, <code>chrome.storage.local</code>, <code>chrome.storage.session</code> et <code>IndexedDB</code>)
-          et peuvent être effacés à tout moment depuis les paramètres de l’extension.
+          <strong>Stockage isolé :</strong> dans la version extension, les profils de site, licences hors ligne (ECDSA P-256), points de reprise
+          (<code>IndexedDB</code> privée à l’extension), cache SCORM par compte utilisateur et historique des preuves navigateur sont stockés exclusivement dans le contexte privé de l’extension
+          (<code>chrome.storage.local</code>, <code>chrome.storage.session</code>, <code>IndexedDB</code> interne), inaccessibles aux scripts du site Moodle,
+          sans persistance de <code>sesskey</code>, et peuvent être intégralement effacés par origine depuis les paramètres (« Tout effacer pour ce site »).
         </li>
       </ul>
 
-      <h2>3. Masquage préventif (RGPD)</h2>
+      <h2>3. Masquage préventif et sécurité réseau (RGPD)</h2>
       <p>
-        Les adresses e-mail, jetons de session (<code>sesskey</code>, <code>token</code>, <code>auth</code>, etc.) et chemins privés
-        sont automatiquement exclus des vérifications externes et masqués dans le journal d’activité ainsi que dans les rapports Excel exportés.
+        Les adresses e-mail et données d’authentification (<code>sesskey</code>, cookies, <code>Bearer</code>, JWT, mots de passe), y compris dans des URL multi-encodées ou imbriquées, sont
+        automatiquement assainies avant journalisation et export Excel (avec contrôle bloquant pré-téléchargement), et les destinations privées ou locales non autorisées sont bloquées côté réseau.
       </p>
 
-      <h2>4. Nature de l’outil (obligation de moyens)</h2>
+      <h2>4. Composants tiers embarqués</h2>
       <p>
-        CourseVigil réalise un contrôle technique automatisé en lecture seule selon les droits du compte Moodle connecté.
+        CourseVigil embarque sans code distant : <strong>PDF.js 5.6.205</strong> (Mozilla Foundation, licence Apache-2.0, exécuté en mode extraction texte sans XFA, eval ni Wasm) et <strong>pdf-lib 1.17.1</strong>
+        avec <strong>pako 1.0.11</strong> (licence MIT).
+      </p>
+
+      <h2>5. Nature de l’outil (obligation de moyens)</h2>
+      <p>
+        CourseVigil réalise un contrôle technique automatisé selon les droits du compte Moodle connecté et les permissions accordées.
         Ses résultats constituent une aide à l’audit et à la veille documentaire et ne se substituent pas à la vérification humaine
         ni ne garantissent à eux seuls l’obtention d’une certification (telle que Qualiopi).
       </p>
 
-      <h2>5. Contact</h2>
+      <h2>6. Contact</h2>
       <p>
         Pour toute question relative à cette politique de confidentialité ou à l’extension CourseVigil :<br>
-        <strong>E-mail :</strong> <a href="ludovic.belhomme@outlook.com">ludovic.belhomme@outlook.com</a>
+        <strong>E-mail :</strong> <a href="mailto:ludovic.belhomme@outlook.com">ludovic.belhomme@outlook.com</a>
       </p>
     </article>
 
